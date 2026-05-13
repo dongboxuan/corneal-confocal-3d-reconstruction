@@ -1,0 +1,11 @@
+numpy
+opencv-python
+Pillow
+scipy
+scikit-image
+matplotlib
+tqdm
+torch
+torchvision
+voxelmorph>=0.2
+nibabel
