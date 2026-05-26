@@ -373,11 +373,9 @@ def get_vxm_model(img_size=512, int_steps=7):
         inshape=(img_size, img_size),
         nb_unet_features=[enc_nf, dec_nf],
         int_steps=int_steps,
-        int_downsize=1  # ⭐ 关键修复: 使用全分辨率flow field
+        int_downsize=1  
     )
 
-    # ⭐ 修复: 重新初始化flow layer以获得更大的初始输出
-    # 诊断发现默认初始化太小 (std=0.0000097)，导致网络倾向于输出uniform flow
     import torch.nn as nn
     if hasattr(model, 'flow'):
         nn.init.normal_(model.flow.weight, mean=0.0, std=0.01)  # 增大std从~1e-5到0.01
